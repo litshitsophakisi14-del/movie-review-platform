@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Backend Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        button { padding: 10px; margin: 5px; cursor: pointer; }
+        pre { background: #f4f4f4; padding: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🎬 Backend API Test</h1>
+    
+    <div>
+        <button onclick="testHealth()">Test Health</button>
+        <button onclick="testPopular()">Test Popular Movies</button>
+        <button onclick="testSearch()">Test Search Movies</button>
+        <button onclick="testCreateReview()">Test Create Review</button>
+        <button onclick="testGetReviews()">Test Get Reviews</button>
+    </div>
+    
+    <div id="result"></div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        const resultDiv = document.getElementById('result');
+
+        async function testHealth() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                showResult('Health Check', data);
+            } catch (error) {
+                showResult('Error', error);
+            }
+        }
+
+        async function testPopular() {
+            try {
+                const response = await fetch(`${API_BASE}/movies/popular`);
+                const data = await response.json();
+                showResult('Popular Movies', data);
+            } catch (error) {
+                showResult('Error', error);
+            }
+        }
+
+        async function testSearch() {
+            try {
+                const response = await fetch(`${API_BASE}/movies/search?query=avengers`);
+                const data = await response.json();
+                showResult('Search Results', data);
+            } catch (error) {
+                showResult('Error', error);
+            }
+        }
+
+        async function testCreateReview() {
+            try {
+                const response = await fetch(`${API_BASE}/reviews`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        movieId: 550,
+                        movieTitle: "Fight Club",
+                        rating: 5,
+                        comment: "Amazing movie with great plot twists!",
+                        author: "Test User"
+                    })
+                });
+                const data = await response.json();
+                showResult('Created Review', data);
+            } catch (error) {
+                showResult('Error', error);
+            }
+        }
+
+        async function testGetReviews() {
+            try {
+                const response = await fetch(`${API_BASE}/reviews`);
+                const data = await response.json();
+                showResult('All Reviews', data);
+            } catch (error) {
+                showResult('Error', error);
+            }
+        }
+
+        function showResult(title, data) {
+            resultDiv.innerHTML = `
+                <h3>${title}</h3>
+                <pre>${JSON.stringify(data, null, 2)}</pre>
+            `;
+        }
+    </script>
+</body>
+</html>
